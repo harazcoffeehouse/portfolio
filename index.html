@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imran Akbar · Digital Marketer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <style>
+        /* ── reset & base ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0b0d15;
+            --surface: #12151f;
+            --surface-2: #1a1e2e;
+            --border: #2a2f45;
+            --text: #e8ecf4;
+            --text-muted: #8892b0;
+            --accent-1: #6c5ce7;
+            --accent-2: #a855f7;
+            --accent-3: #ec4899;
+            --glow: rgba(108, 92, 231, 0.35);
+            --radius: 16px;
+            --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent-1);
+            color: #fff;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ── particle canvas ── */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── floating orbs ── */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+            animation: orbFloat 20s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-1);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-3);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -7s;
+        }
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-2);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -14s;
+        }
+
+        @keyframes orbFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(60px, -40px) scale(1.1);
+            }
+            66% {
+                transform: translate(-30px, 60px) scale(0.9);
+            }
+            100% {
+                transform: translate(40px, 20px) scale(1.05);
+            }
+        }
+
+        /* ── grid overlay ── */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(108, 92, 231, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(108, 92, 231, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── scrollbar ── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-1);
+            border-radius: 10px;
+        }
+
+        /* ── nav ── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: rgba(11, 13, 21, 0.7);
+            backdrop-filter: blur(16px) saturate(1.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(11, 13, 21, 0.92);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo span {
+            font-weight: 300;
+            -webkit-text-fill-color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: #fff !important;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.45);
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ── hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: rgba(108, 92, 231, 0.15);
+            border: 1px solid rgba(108, 92, 231, 0.25);
+            color: var(--accent-2);
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-typed {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            min-height: 2.2rem;
+        }
+        .hero-typed .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: var(--accent-1);
+            margin-left: 4px;
+            vertical-align: text-bottom;
+            animation: blink 0.8s step-end infinite;
+        }
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 34px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            background: transparent;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            box-shadow: 0 6px 30px rgba(108, 92, 231, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(108, 92, 231, 0.5);
+        }
+        .btn-outline {
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent-1);
+            background: rgba(108, 92, 231, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* hero visual */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-avatar {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 0 80px rgba(108, 92, 231, 0.25);
+            position: relative;
+            animation: avatarPulse 4s ease-in-out infinite;
+            user-select: none;
+        }
+        .hero-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3), var(--accent-2));
+            opacity: 0.4;
+            filter: blur(20px);
+            z-index: -1;
+            animation: avatarGlow 4s ease-in-out infinite alternate;
+        }
+        @keyframes avatarPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+        @keyframes avatarGlow {
+            0% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0.6;
+                transform: scale(1.2);
+            }
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            animation: floatBadge 6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .floating-badge .icon {
+            font-size: 1.2rem;
+        }
+        .floating-badge-1 {
+            top: 10%;
+            right: -10%;
+            animation-delay: 0s;
+        }
+        .floating-badge-2 {
+            bottom: 15%;
+            left: -12%;
+            animation-delay: -2.5s;
+        }
+        .floating-badge-3 {
+            top: 50%;
+            right: -20%;
+            animation-delay: -4.5s;
+        }
+
+        @keyframes floatBadge {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-16px) rotate(2deg);
+            }
+        }
+
+        /* ── sections ── */
+        section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-2);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+        .section-title .highlight {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        /* ── about ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .about-text p strong {
+            color: var(--text);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-1);
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.1);
+        }
+        .stat-number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ── skills ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+        }
+        .skill-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 60px;
+            padding: 14px 24px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-chip::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            opacity: 0;
+            transition: var(--transition);
+            border-radius: 60px;
+        }
+        .skill-chip:hover {
+            transform: translateY(-4px) scale(1.04);
+            border-color: transparent;
+            color: #fff;
+        }
+        .skill-chip:hover::before {
+            opacity: 1;
+        }
+        .skill-chip span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── experience ── */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .exp-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .exp-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-1), var(--accent-3));
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .exp-item:hover {
+            transform: translateX(8px);
+            border-color: rgba(108, 92, 231, 0.3);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+        }
+        .exp-item:hover::before {
+            opacity: 1;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .exp-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .exp-company {
+            color: var(--accent-2);
+            font-weight: 600;
+        }
+        .exp-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: var(--bg);
+            padding: 4px 16px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        .exp-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-top: 6px;
+        }
+
+        /* ── projects ── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.08), transparent 70%);
+            opacity: 0;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-1);
+            box-shadow: 0 12px 50px rgba(108, 92, 231, 0.12);
+        }
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
+        .project-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+        .project-url {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            word-break: break-all;
+            position: relative;
+            z-index: 1;
+        }
+        .project-url a {
+            color: var(--accent-2);
+            transition: var(--transition);
+        }
+        .project-url a:hover {
+            color: #fff;
+        }
+        .project-arrow {
+            position: absolute;
+            bottom: 20px;
+            right: 24px;
+            font-size: 1.4rem;
+            opacity: 0.3;
+            transition: var(--transition);
+        }
+        .project-card:hover .project-arrow {
+            opacity: 1;
+            transform: translateX(6px) rotate(-12deg);
+        }
+
+        /* ── contact ── */
+        .contact-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 48px 56px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-wrap::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.06), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .contact-info p {
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 60px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .contact-link:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.15);
+        }
+        .contact-link .emoji {
+            font-size: 1.2rem;
+        }
+
+        /* ── footer ── */
+        .footer {
+            padding: 40px 0 30px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ── animations ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stagger-children>* {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .stagger-children.visible>*:nth-child(1) {
+            transition-delay: 0.05s;
+        }
+        .stagger-children.visible>*:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+        .stagger-children.visible>*:nth-child(3) {
+            transition-delay: 0.15s;
+        }
+        .stagger-children.visible>*:nth-child(4) {
+            transition-delay: 0.2s;
+        }
+        .stagger-children.visible>*:nth-child(5) {
+            transition-delay: 0.25s;
+        }
+        .stagger-children.visible>*:nth-child(6) {
+            transition-delay: 0.3s;
+        }
+        .stagger-children.visible>*:nth-child(7) {
+            transition-delay: 0.35s;
+        }
+        .stagger-children.visible>*:nth-child(8) {
+            transition-delay: 0.4s;
+        }
+        .stagger-children.visible>*:nth-child(9) {
+            transition-delay: 0.45s;
+        }
+        .stagger-children.visible>*:nth-child(10) {
+            transition-delay: 0.5s;
+        }
+        .stagger-children.visible>* {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-avatar {
+                width: 280px;
+                height: 280px;
+                font-size: 6rem;
+            }
+            .floating-badge-1 {
+                right: -5%;
+            }
+            .floating-badge-3 {
+                right: -10%;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .contact-wrap {
+                flex-direction: column;
+                text-align: center;
+                padding: 32px 24px;
+            }
+            .contact-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--surface);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 20px;
+                transition: var(--transition);
+                border-left: 1px solid var(--border);
+                backdrop-filter: blur(20px);
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .menu-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+            .hero-avatar {
+                width: 200px;
+                height: 200px;
+                font-size: 4.5rem;
+            }
+            .floating-badge {
+                display: none;
+            }
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .exp-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            .contact-links {
+                flex-direction: column;
+                width: 100%;
+            }
+            .contact-link {
+                width: 100%;
+                justify-content: center;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .hero {
+                padding: 100px 0 40px;
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero-typed {
+                font-size: 1.1rem;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .exp-item {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── particles ─── -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ─── orbs ─── -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- ─── navbar ─── -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">Imran<span>.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ─── hero ─── -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">🚀 Available for freelance</div>
+                    <h1>
+                        Imran <br /><span class="highlight">Akbar</span>
+                    </h1>
+                    <div class="hero-typed">
+                        <span id="typedText"></span><span class="cursor"></span>
+                    </div>
+                    <p class="hero-desc">
+                        Results-driven Digital Marketer with 4+ years of experience in
+                        <strong style="color:var(--text);">SEO</strong>, <strong style="color:var(--text);">Google Ads</strong>,
+                        and <strong style="color:var(--text);">Meta Ads</strong>. I help businesses grow through
+                        data-driven strategies, organic visibility, and high-converting campaigns.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">📩 Hire Me</a>
+                        <a href="#projects" class="btn btn-outline">View Work →</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-avatar">IA</div>
+                    <div class="floating-badge floating-badge-1">
+                        <span class="icon">📈</span> 4+ Years
+                    </div>
+                    <div class="floating-badge floating-badge-2">
+                        <span class="icon">🏆</span> 70+ Clients
+                    </div>
+                    <div class="floating-badge floating-badge-3">
+                        <span class="icon">⚡</span> SEO Lead
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── about ─── -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal-left">
+                    <span class="section-label">About Me</span>
+                    <h2 class="section-title">
+                        Digital Marketer <br /><span class="highlight">with a technical edge</span>
+                    </h2>
+                    <p>
+                        I'm <strong>Imran Akbar</strong>, a digital marketer based in Lahore with a BSCS from
+                        Virtual University. My background in computer science gives me a unique technical
+                        advantage — I don't just run campaigns, I understand the systems behind them.
+                    </p>
+                    <p>
+                        From <strong>SEO audits</strong> and <strong>technical SEO</strong> to
+                        <strong>Google Ads</strong> and <strong>Meta Ads</strong>, I've helped local businesses,
+                        eCommerce brands, and SaaS companies achieve measurable growth. As a former
+                        <strong>SEO Team Lead</strong>, I've managed 70+ client accounts and led teams to
+                        deliver consistent results.
+                    </p>
+                    <p>
+                        I believe in blending creativity with data — every strategy I build is rooted in
+                        research, tested through performance, and optimized for ROI.
+                    </p>
+                </div>
+                <div class="about-stats reveal-right">
+                    <div class="stat-card">
+                        <div class="stat-number">4+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">70+</div>
+                        <div class="stat-label">Clients Served</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Companies</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── skills ─── -->
+    <section id="skills">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Expertise</span>
+                <h2 class="section-title">
+                    My <span class="highlight">Skillset</span>
+                </h2>
+                <p class="section-desc">
+                    A blend of technical, analytical, and creative marketing skills built over 4 years of
+                    hands-on experience.
+                </p>
+            </div>
+            <div class="skills-grid stagger-children" id="skillsGrid">
+                <div class="skill-chip"><span>SEO Audits</span></div>
+                <div class="skill-chip"><span>Google Ads</span></div>
+                <div class="skill-chip"><span>Meta Ads</span></div>
+                <div class="skill-chip"><span>On‑Page SEO</span></div>
+                <div class="skill-chip"><span>Technical SEO</span></div>
+                <div class="skill-chip"><span>Off‑Page SEO</span></div>
+                <div class="skill-chip"><span>Content Writing</span></div>
+                <div class="skill-chip"><span>Reporting &amp; KPI</span></div>
+                <div class="skill-chip"><span>GSC, GA4 &amp; GTM</span></div>
+                <div class="skill-chip"><span>Landing Pages</span></div>
+                <div class="skill-chip"><span>CRO</span></div>
+                <div class="skill-chip"><span>Google Business Profile</span></div>
+                <div class="skill-chip"><span>Keyword Research</span></div>
+                <div class="skill-chip"><span>WordPress</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── experience ─── -->
+    <section id="experience">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Career</span>
+                <h2 class="section-title">
+                    Work <span class="highlight">Experience</span>
+                </h2>
+                <p class="section-desc">
+                    From team lead to hands-on execution — my journey in digital marketing.
+                </p>
+            </div>
+            <div class="timeline">
+                <div class="exp-item reveal">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Digital Marketer</div>
+                            <div class="exp-company">Byteforce IT Solutions</div>
+                        </div>
+                        <div class="exp-date">March 2026 – Present</div>
+                    </div>
+                    <div class="exp-desc">
+                        Developing and executing SEO, content marketing, and Google Ads strategies for multiple
+                        clients. Leading projects from audit and strategy to implementation — helping businesses
+                        improve search visibility, increase organic traffic, and gain visibility across search
+                        engines and AI-powered platforms.
+                    </div>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">SEO Team Lead</div>
+                            <div class="exp-company">BizScale Pvt Ltd</div>
+                        </div>
+                        <div class="exp-date">Apr 2024 – Feb 2026</div>
+                    </div>
+                    <div class="exp-desc">
+                        Led SEO operations for a local agency managing 70+ client accounts. Developed SEO
+                        strategies, conducted audits, prepared performance reports, and managed a team of SEO
+                        professionals to drive consistent growth in rankings, traffic, and lead generation.
+                    </div>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Digital Marketer (Part-time)</div>
+                            <div class="exp-company">VyxrLabs</div>
+                        </div>
+                        <div class="exp-date">June – Dec 2025</div>
+                    </div>
+                    <div class="exp-desc">
+                        Managed SEO and paid advertising campaigns for eCommerce brands. Conducted website audits,
+                        keyword research, content planning, and SEO implementation while driving product sales and
+                        brand visibility through Google Ads and Meta Ads campaigns.
+                    </div>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">SEO Executive</div>
+                            <div class="exp-company">Business Upscalers</div>
+                        </div>
+                        <div class="exp-date">Oct 2023 – March 2024</div>
+                    </div>
+                    <div class="exp-desc">
+                        Executed SEO strategies for local business clients, including on-page optimization,
+                        backlink building, content optimization, and technical SEO audits. Implemented advanced
+                        techniques to improve search rankings, website performance, and organic traffic growth.
+                    </div>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">SEO &amp; Google Ads Executive</div>
+                            <div class="exp-company">Medi Serve Health Care</div>
+                        </div>
+                        <div class="exp-date">Jan – Sep 2023</div>
+                    </div>
+                    <div class="exp-desc">
+                        Managed SEO and Google Ads campaigns for a healthcare business, improving organic search
+                        visibility and local rankings through website and Google Business Profile optimization.
+                        Increased organic traffic and supported business expansion across Pakistan through targeted
+                        campaigns and high-converting landing pages.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── projects ─── -->
+    <section id="projects">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Portfolio</span>
+                <h2 class="section-title">
+                    Featured <span class="highlight">Projects</span>
+                </h2>
+                <p class="section-desc">
+                    A selection of businesses I've helped grow through SEO, paid ads, and digital strategy.
+                </p>
+            </div>
+            <div class="projects-grid stagger-children" id="projectsGrid">
+                <div class="project-card">
+                    <div class="project-name">curewntaches.com</div>
+                    <div class="project-url"><a href="#" target="_blank">curewntaches.com</a></div>
+                    <div class="project-arrow">↗</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-name">ezi.services</div>
+                    <div class="project-url"><a href="#" target="_blank">ezi.services</a></div>
+                    <div class="project-arrow">↗</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-name">me2beauty.com</div>
+                    <div class="project-url"><a href="#" target="_blank">me2beauty.com</a></div>
+                    <div class="project-arrow">↗</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-name">gokeylocksmith.com</div>
+                    <div class="project-url"><a href="#" target="_blank">gokeylocksmith.com</a></div>
+                    <div class="project-arrow">↗</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-name">discipledmovers.com</div>
+                    <div class="project-url"><a href="#" target="_blank">discipledmovers.com</a></div>
+                    <div class="project-arrow">↗</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── contact ─── -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-wrap reveal-scale">
+                <div class="contact-info">
+                    <h3>Let's build something <span style="background:linear-gradient(135deg,var(--accent-1),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">remarkable</span></h3>
+                    <p>Have a project in mind? Let's talk.</p>
+                </div>
+                <div class="contact-links">
+                    <a href="mailto:mirmanakbar00@gmail.com" class="contact-link">
+                        <span class="emoji">📧</span> mirmanakbar00@gmail.com
+                    </a>
+                    <a href="tel:+923224761747" class="contact-link">
+                        <span class="emoji">📞</span> +92 322 4761747
+                    </a>
+                    <a href="#" class="contact-link" target="_blank">
+                        <span class="emoji">🔗</span> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── footer ─── -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Imran Akbar · Digital Marketer · Built with ⚡</p>
+        </div>
+    </footer>
+
+    <!-- ─── scripts ─── -->
+    <script>
+        // ── particles ──
+        (function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h;
+            let particles = [];
+            const COUNT = 100;
+            const CONNECTION_DIST = 150;
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                    this.vx = (Math.random() - 0.5) * 0.6;
+                    this.vy = (Math.random() - 0.5) * 0.6;
+                    this.radius = Math.random() * 2.5 + 0.5;
+                    this.opacity = Math.random() * 0.4 + 0.2;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > w) this.vx *= -1;
+                    if (this.y < 0 || this.y > h) this.vy *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(168, 85, 247, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < COUNT; i++) {
+                particles.push(new Particle());
+            }
+
+            function drawLines() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < CONNECTION_DIST) {
+                            const alpha = (1 - dist / CONNECTION_DIST) * 0.25;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => { p.update();
+                    p.draw(); });
+                drawLines();
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            // handle resize
+            window.addEventListener('resize', () => {
+                resize();
+                particles = [];
+                for (let i = 0; i < COUNT; i++) {
+                    particles.push(new Particle());
+                }
+            });
+        })();
+
+        // ── typed text ──
+        (function() {
+            const el = document.getElementById('typedText');
+            const words = [
+                'SEO Specialist',
+                'Google Ads Expert',
+                'Meta Ads Pro',
+                'Performance Marketer',
+                'Team Lead',
+                'Digital Strategist'
+            ];
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let speed = 80;
+
+            function type() {
+                const current = words[wordIndex];
+                if (!isDeleting) {
+                    el.textContent = current.substring(0, charIndex + 1);
+                    charIndex++;
+                    if (charIndex === current.length) {
+                        isDeleting = true;
+                        speed = 1500;
+                        setTimeout(type, speed);
+                        return;
+                    }
+                    speed = 60 + Math.random() * 40;
+                } else {
+                    el.textContent = current.substring(0, charIndex);
+                    charIndex--;
+                    if (charIndex < 0) {
+                        isDeleting = false;
+                        wordIndex = (wordIndex + 1) % words.length;
+                        speed = 400;
+                        setTimeout(type, speed);
+                        return;
+                    }
+                    speed = 40 + Math.random() * 30;
+                }
+                setTimeout(type, speed);
+            }
+            type();
+        })();
+
+        // ── nav toggle ──
+        const toggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                toggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ── navbar scroll ──
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // ── reveal on scroll ──
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        const staggerEls = document.querySelectorAll('.stagger-children');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // if it's a stagger container, also add visible to it
+                    if (entry.target.classList.contains('stagger-children')) {
+                        entry.target.classList.add('visible');
+                    }
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(el => observer.observe(el));
+        staggerEls.forEach(el => observer.observe(el));
+
+        // ── smooth anchor scroll ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ── mouse parallax on avatar ──
+        const avatar = document.querySelector('.hero-avatar');
+        if (avatar) {
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 10;
+                const y = (e.clientY / window.innerHeight - 0.5) * 10;
+                avatar.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px) scale(1.02)`;
+            });
+        }
+
+        // ── project card click ──
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const url = this.querySelector('.project-url a');
+                if (url) {
+                    window.open(url.href, '_blank');
+                }
+            });
+        });
+
+        console.log('🚀 Imran Akbar · Digital Marketer · Portfolio loaded');
+    </script>
+</body>
+</html>
